@@ -79,7 +79,7 @@ td:nth-child(3){font-weight:600}.first td{background:rgba(252,247,238,.75);font-
 #past p{margin:6px 0 0}#pairs b{font-weight:600}#last{margin-top:12px}
 #games p{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}#games span+span{color:var(--muted);white-space:nowrap}
 /* log-in and player pages */
-#login{height:100%;overflow-y:auto;display:grid;place-items:center;padding:20px}#lf{width:min(340px,100%);display:flex;flex-direction:column;gap:10px}#lf .logo{height:58px;width:42px;margin:0 auto}#lf h1{text-align:center;flex:none;margin-bottom:6px}#lf input{flex:none;min-height:52px;font-size:18px}#lgo{min-height:52px;font-size:18px}#lerr{margin:0;min-height:1.4em;text-align:center;color:var(--rust)}
+#login{height:100%;overflow-y:auto;display:grid;place-items:center;padding:20px}#lf{width:min(340px,100%);display:flex;flex-direction:column;gap:10px}#lf .logo{height:58px;width:42px;margin:0 auto}#lf h1{text-align:center;flex:none;margin-bottom:6px}#lf input{flex:none;min-height:52px;font-size:18px}#lgo{min-height:52px;font-size:18px}#lw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#lw button{min-height:52px;padding:0 4px;font-size:17px;border-color:var(--edge);background:var(--glass)}#lw button[aria-pressed=true]{background:var(--action);color:var(--cream)}#lf #user{position:absolute;opacity:0;pointer-events:none;height:1px;min-height:0;width:1px;padding:0;border:0}#lerr{margin:0;min-height:1.4em;text-align:center;color:var(--rust)}
 #stats{height:100%;display:flex;flex-direction:column}#nums{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:18px 12px}#nums b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}#nums span{color:var(--muted);font-size:14px}
 #form{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#form i{font-style:normal;font-weight:600;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--tan)}#form .W{background:var(--action);color:#fff}#form .L{background:none;border:1px solid var(--edge);color:var(--muted)}
 #vs p{margin:6px 0 0;display:flex;justify-content:space-between;gap:12px}#vs b{font-weight:600}#sum{color:var(--muted)}
@@ -190,10 +190,10 @@ th svg{width:21px;height:21px;margin:0 0 0 auto}th{vertical-align:middle}
 <main id="login" hidden><form id="lf">
  <svg class="logo" viewBox="126 100 260 356" aria-hidden="true"><g><path d="M168 108h38v30h29v-30h42v30h29v-30h38v66l-16 62H184l-16-62z"/><rect x="172" y="246" width="168" height="24" rx="12"/><path d="M204 280h104c4 46 16 72 34 96H170c18-24 30-50 34-96z"/><rect x="146" y="384" width="220" height="30" rx="13"/><rect x="132" y="420" width="248" height="28" rx="8"/></g></svg>
  <h1 id="lh">Chess clock</h1>
- <input id="user" aria-label="Name" placeholder="Name" autocomplete="username" autocapitalize="words" autocorrect="off" spellcheck="false" required>
- <input id="pw" type="password" aria-label="Password" placeholder="Password" autocomplete="current-password" required>
- <input id="pw2" type="password" aria-label="New password" placeholder="New password" autocomplete="new-password" minlength="6" hidden>
- <button class="main" id="lgo">Log in</button><button type="button" class="plain" id="lno" hidden>Cancel</button>
+ <div id="lw" role="group" aria-label="Who are you?"></div><input id="user" autocomplete="username" aria-hidden="true" tabindex="-1" readonly>
+ <input id="pw" type="password" inputmode="numeric" pattern="[0-9]{4,8}" title="4 to 8 numbers" maxlength="8" aria-label="Number code" placeholder="Number code" autocomplete="current-password" required>
+ <input id="pw2" type="password" inputmode="numeric" pattern="[0-9]{4,8}" title="4 to 8 numbers" maxlength="8" aria-label="New number code" autocomplete="new-password" hidden>
+ <button class="main" id="lgo">Log in</button><button type="button" class="plain" id="lno">First time? Choose your code</button>
  <p id="lerr" role="alert"></p></form></main>
 
 <main id="stats" hidden>
@@ -210,7 +210,7 @@ th svg{width:21px;height:21px;margin:0 0 0 auto}th{vertical-align:middle}
   <button class="main" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500 19 12 7 19.500z" fill="currentColor"/></svg>Play</button>
  </header>
  <div id="rank">
-  <table><thead><tr><th aria-label="Rank"></th><th>Player</th><th aria-label="Won" title="Won"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 2.500 7l5.500 4L12 4.500 16 11l5.500-4L20 17Z" fill="currentColor"/><path d="M4.500 21h15"/></svg></th><th aria-label="Drawn" title="Drawn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.500h14M5 14.500h14"/></svg></th><th aria-label="Lost" title="Lost"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none"><g transform="translate(1.500 12.500) rotate(78)"><rect x="-6.500" y="-3" width="13" height="3" rx="1.200"/><path d="M-4.500-4H4.500L2-11.500H-2Z"/><rect x="-4" y="-13.200" width="8" height="2" rx="1"/><circle cy="-17" r="3.900"/></g></g><path d="M2 21.500h20" stroke-width="1.600"/></svg></th></tr></thead><tbody id="tb"></tbody></table><p id="note" hidden></p><div id="me"><span id="who"></span><button class="plain" id="chpw">Change password</button><button class="plain" id="out">Log out</button></div>
+  <table><thead><tr><th aria-label="Rank"></th><th>Player</th><th aria-label="Won" title="Won"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 2.500 7l5.500 4L12 4.500 16 11l5.500-4L20 17Z" fill="currentColor"/><path d="M4.500 21h15"/></svg></th><th aria-label="Drawn" title="Drawn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.500h14M5 14.500h14"/></svg></th><th aria-label="Lost" title="Lost"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none"><g transform="translate(1.500 12.500) rotate(78)"><rect x="-6.500" y="-3" width="13" height="3" rx="1.200"/><path d="M-4.500-4H4.500L2-11.500H-2Z"/><rect x="-4" y="-13.200" width="8" height="2" rx="1"/><circle cy="-17" r="3.900"/></g></g><path d="M2 21.500h20" stroke-width="1.600"/></svg></th></tr></thead><tbody id="tb"></tbody></table><p id="note" hidden></p><div id="me"><span id="who"></span><button class="plain" id="chpw">Change code</button><button class="plain" id="out">Log out</button></div>
   <div id="past"><section><h2>Against each other</h2><div id="pairs"></div></section><section><h2>Last games</h2><p id="sum"></p><div id="games"></div><button class="plain" id="last">Remove last game</button></section></div>
  </div>
  <svg id="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -690,9 +690,10 @@ async function call(url,body,token){
  if(q.ok)return j;const e=(Array.isArray(j)?j[0]:j)?.error||{};throw{net:q.status>=500||q.status===429,code:q.status,msg:String(e.message||''),st:e.status}}
 function keep(r){ /* what the log-in answer says about this person */
  const c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.id.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))));
- if(!c.member)throw{msg:'NOT_A_MEMBER'};
- A={uid:c.user_id||c.sub,name:c.name||'',admin:!!c.admin,players:c.players||[],id:r.id,rt:r.rt,exp:Date.now()+r.s*1000};localStorage.setItem(LKEY,JSON.stringify(A))}
-const signIn=async(n,p)=>{const r=await call(U.a+'accounts:signInWithPassword?key='+FB.key,{email:MAIL(n),password:p,returnSecureToken:true});return{id:r.idToken,rt:r.refreshToken,s:+r.expiresIn}};
+ const name=TEAM.find(n=>MAIL(n)===c.email);if(!name)throw{msg:'NOT_A_MEMBER'};
+ A={uid:c.user_id||c.sub,name,admin:name===TEAM[1],players:TEAM,id:r.id,rt:r.rt,exp:Date.now()+r.s*1000};localStorage.setItem(LKEY,JSON.stringify(A))}
+const TEAM=['Lukas','Antonio','Papa'], PIN=c=>'schach-'+c;
+const signIn=async(n,p,first)=>{const r=await call(U.a+(first?'accounts:signUp':'accounts:signInWithPassword')+'?key='+FB.key,{email:MAIL(n),password:PIN(p),returnSecureToken:true});return{id:r.idToken,rt:r.refreshToken,s:+r.expiresIn}};
 async function token(){
  if(A.exp-90000>Date.now())return A.id;
  try{const r=await call(U.t+'token?key='+FB.key,{grant_type:'refresh_token',refresh_token:A.rt});keep({id:r.id_token,rt:r.refresh_token,s:+r.expires_in})}
@@ -867,16 +868,21 @@ function stats(){
  $('nums').innerHTML=[[x.g.length?x.elo:'–','Rating'],[x.g.length,'Games'],[x.W+' / '+x.D+' / '+x.L,'Won, drawn, lost'],[x.rate==null?'–':x.rate+'%','Score'],[k?x.now+' '+k[x.now===1?0:1]:'–','Streak now'],[x.best||'–','Best win streak'],[x.time,'Wins on time'],[x.move==null?'–':(x.move/1000).toFixed(1)+' s','Time per move'],[t(x.fast),'Fastest win'],[t(x.avg),'Average game'],[t(x.longest),'Longest game'],[x.flags,'Lost on time']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
  $('form').innerHTML=x.g.slice(-10).reverse().map(y=>`<i class="${y.v}" title="against ${esc(y.o)}" aria-label="${{W:'Won',D:'Drawn',L:'Lost'}[y.v]} against ${esc(y.o)}">${y.v}</i>`).join('')||'None yet.';
  $('vs').innerHTML=[...new Set(x.g.map(y=>y.o))].map(o=>{const a=beat(who,o),b=beat(o,who),d=drew(who,o);return`<p><span>${esc(o)}</span><span><b>${a} : ${b}</b>${d?`, ${d} drawn`:''}</span></p>`}).join('')||'<p>Nobody yet.</p>'}
-/* log-in page, also used to change the password */
-let chg=false;
-function gate(c=false){chg=c;$('lh').textContent=c?'Change password':'Chess clock';$('user').hidden=c;$('user').required=!c;$('pw').placeholder=c?'Current password':'Password';$('pw2').hidden=!c;$('pw2').required=c;$('lno').hidden=!c;$('lgo').textContent=c?'Save':'Log in';$('pw').value=$('pw2').value='';$('lerr').textContent=''}
-$('lf').addEventListener('submit',async e=>{e.preventDefault();$('lgo').disabled=true;$('lerr').textContent='';
- try{let r=await signIn(chg?A.name:$('user').value,$('pw').value);
-  if(chg){const q=await call(U.a+'accounts:update?key='+FB.key,{idToken:r.id,password:$('pw2').value,returnSecureToken:true});r={id:q.idToken||r.id,rt:q.refreshToken||r.rt,s:+(q.expiresIn||r.s)}}
-  keep(r);$('pw').value=$('pw2').value='';document.activeElement?.blur();hello();reset();nav('scores',chg?'back':'on');sync()}
- catch(x){const m=x.msg||'';$('lerr').textContent=x.net?'No internet. Please try again.':/TOO_MANY/.test(m)?'Too many tries. Wait a few minutes.':/WEAK/.test(m)?'Use at least 6 characters.':chg?'The current password is not right.':'Name or password is not right.';if(!x.net&&!m)console.warn(x)}
+/* log-in page: log in, choose the code the first time, or change it */
+let how='in';
+function gate(h='in'){how=h;const c=h==='change',f=h==='first';$('lh').textContent=c?'Change code':f?'Choose your code':'Chess clock';$('lw').hidden=c;$('pw').placeholder=c?'Current code':f?'New code, 4 to 8 numbers':'Number code';$('pw').autocomplete=f?'new-password':'current-password';$('pw2').placeholder=f?'Once more':'New code';$('pw2').hidden=h==='in';$('pw2').required=h!=='in';$('lno').textContent=h==='in'?'First time? Choose your code':'Cancel';$('lgo').textContent=h==='in'?'Log in':'Save';$('pw').value=$('pw2').value='';$('lerr').textContent='';pick($('user').value)}
+function pick(n){$('user').value=n;$('lw').innerHTML=TEAM.map(t=>`<button type="button" aria-pressed="${t===n}">${t}</button>`).join('')}
+$('lw').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick(b.textContent);$('lerr').textContent='';$('pw').focus()}});
+$('lf').addEventListener('submit',async e=>{e.preventDefault();const h=how,err=t=>$('lerr').textContent=t;err('');
+ if(h!=='change'&&!$('user').value)return err('Tap your name first.');
+ if(h==='first'&&$('pw').value!==$('pw2').value)return err('The two codes are not the same.');
+ $('lgo').disabled=true;
+ try{let r=await signIn(h==='change'?A.name:$('user').value,$('pw').value,h==='first');
+  if(h==='change'){const q=await call(U.a+'accounts:update?key='+FB.key,{idToken:r.id,password:PIN($('pw2').value),returnSecureToken:true});r={id:q.idToken||r.id,rt:q.refreshToken||r.rt,s:+(q.expiresIn||r.s)}}
+  keep(r);$('pw').value=$('pw2').value='';document.activeElement?.blur();hello();reset();nav('scores',h==='change'?'back':'on');sync()}
+ catch(x){const m=x.msg||'';err(x.net?'No internet. Please try again.':/TOO_MANY/.test(m)?'Too many tries. Wait a few minutes.':/EMAIL_EXISTS/.test(m)?$('user').value+' already has a code. Cancel and log in.':h==='change'?'The current code is not right.':h==='first'?'That did not work. Please try again.':'Name or code is not right.');if(!x.net&&!m)console.warn(x)}
  $('lgo').disabled=false});
-$('lno').addEventListener('click',()=>nav('scores','back'));$('chpw').addEventListener('click',()=>{gate(true);shownPw=true;nav('login','on')});
+$('lno').addEventListener('click',()=>how==='change'?nav('scores','back'):gate(how==='in'?'first':'in'));$('chpw').addEventListener('click',()=>{gate('change');shownPw=true;nav('login','on')});
 let shownPw=false;
 $('out').addEventListener('click',async()=>{await sync();const q=D.out.length+D.stuck.length;
  if(q)return dialog('Some results are only on this phone. Go online before you log out.',[['OK',()=>{},'main']]);

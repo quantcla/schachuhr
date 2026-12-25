@@ -1,9 +1,10 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
-    // Only accounts the owner has marked as members get in. The mark is set by the owner, never from the app.
-    function member() { return request.auth != null && request.auth.token.get('member', false) == true; }
-    function admin()  { return request.auth.token.get('admin', false) == true; }
+    // Only these three accounts get in. Any other account sees and saves nothing.
+    function mail()   { return request.auth.token.get('email', ''); }
+    function member() { return request.auth != null && mail() in ['lukas@schachuhr-6d322d.firebaseapp.com', 'antonio@schachuhr-6d322d.firebaseapp.com', 'papa@schachuhr-6d322d.firebaseapp.com']; }
+    function admin()  { return mail() == 'antonio@schachuhr-6d322d.firebaseapp.com'; }
     function now()    { return request.resource.data.saved == request.time; }
     function txt(v)   { return v is string && v.size() > 0 && v.size() <= 14; }
     function pair(v)  { return v is list && v.size() == 2 && v[0] is number && v[1] is number && v[0] >= 0 && v[1] >= 0; }
