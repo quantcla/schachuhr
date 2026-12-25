@@ -64,7 +64,7 @@ select{display:block;width:100%;height:58px;font:inherit;font-size:20px;letter-s
 #why{margin:10px 0 0;min-height:2.8em;color:var(--muted)}
 #scores{height:100%;display:flex;flex-direction:column}
 .tbar{display:flex;align-items:center;gap:4px;padding:max(6px,env(safe-area-inset-top)) var(--r) 6px var(--l);border-width:0 0 1px;border-radius:0;box-shadow:none;z-index:1}
-.tbar h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}.ic{width:46px;padding:0;display:grid;place-items:center;flex:none}#play{display:flex;align-items:center;gap:6px;margin-left:6px;padding:6px 18px 6px 12px}#play svg{width:20px;height:20px}#cgo{margin-left:6px;padding-inline:20px}
+.tbar h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}.ic{width:46px;padding:0;display:grid;place-items:center;flex:none}#play{display:flex;align-items:center;gap:6px;margin-left:6px;padding:6px 18px 6px 12px}#play svg{width:20px;height:20px}#cgo,#psave{margin-left:6px;padding-inline:20px}
 #add{display:none;gap:6px;flex:1}.adding #add{display:flex}.adding h1,.adding #hist,.adding #edit,.adding #play{display:none}
 #rank{flex:1 1 0;overflow-y:auto}
 #scene{display:block;width:100%;height:42%;flex:none;stroke:none;stroke-width:1}
@@ -85,6 +85,13 @@ td:nth-child(3){font-weight:600}.first td{background:rgba(252,247,238,.75);font-
 #vs p{margin:6px 0 0;display:flex;justify-content:space-between;gap:12px}#vs b{font-weight:600}#sum{color:var(--muted)}
 #note{margin:10px var(--r) 0 var(--l);color:var(--rust)}#me{display:none;flex-wrap:wrap;align-items:center;gap:8px;padding:14px var(--r) 14px var(--l);color:var(--muted)}#me span{flex:1 0 100%}#me button{color:var(--ink)}.edit #me{display:flex}.hist #me{display:none}
 #tb .who{display:block;font:inherit;font-weight:inherit;min-height:44px;margin:0;padding:0;text-align:left;border:0;width:100%;overflow-wrap:anywhere}#tb .who:active{transform:scale(.98)}
+/* Elo and its curve */
+#elo{display:grid;grid-template-columns:auto 1fr;gap:4px 24px;align-items:center}#elo b{display:block;font-size:52px;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}#elo>div>span,#es{color:var(--muted);font-size:14px}#es{grid-column:1/-1;margin:0;min-height:1.4em}
+#ec{position:relative;height:84px;touch-action:pan-y}#ec svg{width:100%;height:100%;overflow:visible}#ec path{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}#ec line{stroke:var(--edge);stroke-width:1;vector-effect:non-scaling-stroke}#ec i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--page);transition:left .12s,top .12s}#ec span{position:absolute;left:0;font-size:12px;color:var(--muted);transform:translateY(2px)}
+/* pieces left on the board */
+#pieces{height:100%;display:flex;flex-direction:column}#pc{display:grid;grid-template-columns:1fr 1fr;gap:12px}#pc .card{padding:10px 12px}#pc h2{color:var(--ink);font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pc p{margin:0;color:var(--muted);font-variant-numeric:tabular-nums}
+#pc .row{min-height:48px;gap:2px}#pc .row svg{width:20px;height:40px;flex:none;fill:var(--ink);stroke:var(--ink);stroke-width:2.500}#pc .w .row svg{fill:var(--cream)}#pc .step button{width:42px}#pc .step output{width:30px}
+#games .gm{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;width:calc(100% + 16px);margin:0 -8px;padding:4px 8px;min-height:44px;align-items:center;text-align:left;border:0;font-variant-numeric:tabular-nums}#games .gm em{flex:1 0 100%;font-style:normal;color:var(--muted);font-size:14px}
 /* scene */
 @keyframes fl{0%,100%{opacity:1}35%{opacity:.82}60%{opacity:.95}80%{opacity:.76}}@keyframes tw{50%{opacity:.45}}@keyframes sn{to{transform:translateY(286px)}}@keyframes st{50%{transform:translateY(-5px);opacity:.3}}
 .fl{animation:fl 2.6s ease-in-out infinite}.tw{animation:tw 3s ease-in-out infinite}.snow{animation:sn 16s linear infinite}.steam{animation:st 4s ease-in-out infinite}
@@ -140,6 +147,7 @@ details[open]>:not(summary),#rowb,#rowi{animation:in .25s cubic-bezier(.2,.8,.3,
  .row,summary{min-height:64px}.step button{width:54px}.step output{width:92px;font-size:20px}
  #mid button{width:64px;height:64px}#mid svg{width:28px;height:28px}.top b{font-size:28px}.top i,.bot{font-size:18px}
  #rank th,#rank td{font-size:21px}#rank td{height:62px}#rank .first td{height:78px;font-size:27px}
+ #elo b{font-size:76px}#ec{height:130px}#elo>div>span,#es{font-size:16px}#pc .row{min-height:66px}#pc .row svg{width:26px;height:52px}#pc .step button{width:52px}#pc .step output{width:44px}
  #nums{gap:30px 16px}#nums b{font-size:34px}#nums span{font-size:16px}
 }
 @media(min-width:600px) and (min-height:560px) and (orientation:portrait){#presets{grid-template-columns:repeat(3,1fr)}#mid button[hidden]{height:64px;width:0}}
@@ -196,9 +204,13 @@ th svg{width:21px;height:21px;margin:0 0 0 auto}th{vertical-align:middle}
  <button class="main" id="lgo">Log in</button><button type="button" class="plain" id="lno">First time? Choose your code</button>
  <p id="lerr" role="alert"></p></form></main>
 
+<main id="pieces" hidden>
+ <header class="tbar glass"><button class="home" aria-label="Home"><svg class="logo" viewBox="126 100 260 356" aria-hidden="true"><g><path d="M168 108h38v30h29v-30h42v30h29v-30h38v66l-16 62H184l-16-62z"/><rect x="172" y="246" width="168" height="24" rx="12"/><path d="M204 280h104c4 46 16 72 34 96H170c18-24 30-50 34-96z"/><rect x="146" y="384" width="220" height="30" rx="13"/><rect x="132" y="420" width="248" height="28" rx="8"/></g></svg></button><h1 >Pieces left</h1><button class="ic" id="pback" aria-label="Back without saving"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="main" id="psave">Save</button></header>
+ <div class="pg"><div><div id="pc"></div></div></div></main>
+
 <main id="stats" hidden>
  <header class="tbar glass"><button class="home" aria-label="Home"><svg class="logo" viewBox="126 100 260 356" aria-hidden="true"><g><path d="M168 108h38v30h29v-30h42v30h29v-30h38v66l-16 62H184l-16-62z"/><rect x="172" y="246" width="168" height="24" rx="12"/><path d="M204 280h104c4 46 16 72 34 96H170c18-24 30-50 34-96z"/><rect x="146" y="384" width="220" height="30" rx="13"/><rect x="132" y="420" width="248" height="28" rx="8"/></g></svg></button><h1 id="sn"></h1><button class="ic" id="sback" aria-label="Back to the leaderboard"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></header>
- <div class="pg"><div><div id="nums"></div><div class="two"><section><h2>Last games</h2><div id="form"></div></section><section><h2>Against</h2><div id="vs"></div></section></div></div></div></main>
+ <div class="pg"><div><div id="elo"><div><b id="en"></b><span>Elo</span></div><div id="ec"></div><p id="es"></p></div><div id="nums"></div><div class="two"><section><h2>Last games</h2><div id="form"></div></section><section><h2>Against</h2><div id="vs"></div></section></div></div></div></main>
 
 <main id="scores">
  <header class="tbar glass">
@@ -676,9 +688,12 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify({...pack(),D:undefin
 /* players: a game is [left, right, result, time], result 0 left won, 1 right won, 2 draw */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const both=()=>!!(S.L&&S.R), nm=p=>p?S.R:S.L;
-/* a game also keeps [5] moves, [6] minutes as seconds (0 no limit), [7] mode, [8] how it ended, [9] its id, [10] who saved it */
+/* a game also keeps [5] moves, [6] minutes as seconds (0 no limit), [7] mode, [8] how it ended, [9] its id, [10] who saved it, [11] who had white */
 const newId=()=>[...crypto.getRandomValues(new Uint8Array(15))].map(b=>'abcdefghijklmnopqrstuvwxyz234567'[b&31]).join('');
-const record=(res,end='told')=>{if(!both())return null;const id=newId();D.games.push([S.L,S.R,res,Date.now(),G.used.map(Math.round),[...G.moves],S.open?0:S.a,S.open?'none':S.mode,end,id,A?.uid]);D.out.push({k:'add',id});sync();return id};
+const record=(res,end='told')=>{if(!both())return null;const id=newId();D.games.push([S.L,S.R,res,Date.now(),G.used.map(Math.round),[...G.moves],S.open?0:S.a,S.open?'none':S.mode,end,id,A?.uid,G.white??null]);D.out.push({k:'add',id});sync();return id};
+/* pieces left at the end of a game: for each player pawns, knights, bishops, rooks, queens */
+const boards=()=>D.B||(D.B={}), WORTH=[1,3,3,5,9], FULL=[8,2,2,2,1], NAMES=['Pawns','Knights','Bishops','Rooks','Queens'];
+const pts=v=>v.reduce((a,n,i)=>a+n*WORTH[i],0), cnt=v=>v.reduce((a,n)=>a+n,0);
 const take=id=>{D.games=D.games.filter(g=>g[9]!==id);D.out.push({k:'del',id});sync()};
 
 /* online: log-in and the shared list. Everything is kept on the phone first and sent when there is internet */
@@ -704,10 +719,11 @@ const unval=v=>v===undefined?null:'stringValue'in v?v.stringValue:'booleanValue'
 const GF=['l','r','res','at','used','moves','base','mode','end'], pid=n=>'p-'+encodeURIComponent(n.toLowerCase());
 async function send(o){
  const w={updateTransforms:[{fieldPath:'saved',setToServerValue:'REQUEST_TIME'}]};let f;
- if(o.k==='add'){const g=o.g||D.games.find(x=>x[9]===o.id);if(!g)return;f={by:A.uid,gone:false};GF.forEach((k,i)=>{if(g[i]!=null)f[k]=g[i]});w.currentDocument={exists:false}}
+ if(o.k==='add'){const g=o.g||D.games.find(x=>x[9]===o.id);if(!g)return;f={by:A.uid,gone:false};GF.forEach((k,i)=>{if(g[i]!=null)f[k]=g[i]});if(g[11]!=null)f.w=g[11];w.currentDocument={exists:false}}
  else if(o.k==='del'){f={gone:true};w.updateMask={fieldPaths:['gone']};w.currentDocument={exists:true}}
+ else if(o.k==='board')f={l:o.l,r:o.r,by:A.uid};
  else f={name:o.name,gone:o.gone};
- w.update={name:ROOT+(o.k==='player'?'/players/':'/games/')+o.id,fields:Object.fromEntries(Object.entries(f).map(([k,v])=>[k,val(v)]))};
+ w.update={name:ROOT+({player:'/players/',board:'/boards/'}[o.k]||'/games/')+o.id,fields:Object.fromEntries(Object.entries(f).map(([k,v])=>[k,val(v)]))};
  await call(U.f+ROOT+':commit',{writes:[w]},await token())}
 async function push(){
  while(D.out.length){const o=D.out[0];
@@ -719,11 +735,12 @@ async function push(){
   D.out.shift();save()}}
 async function pull(){
  const ask=async(c)=>(await call(U.f+ROOT+':runQuery',{structuredQuery:{from:[{collectionId:c}],orderBy:[{field:{fieldPath:'saved'}}],...(D.seen[c]?{where:{fieldFilter:{field:{fieldPath:'saved'},op:'GREATER_THAN_OR_EQUAL',value:{timestampValue:D.seen[c]}}}}:{})}},await token())).filter(x=>x.document).map(x=>({id:x.document.name.split('/').pop(),...Object.fromEntries(Object.entries(x.document.fields).map(([k,v])=>[k,unval(v)]))}));
- await token();const[ps,gs]=await Promise.all([ask('players'),ask('games')]),wait=id=>D.out.some(o=>o.id===id);
+ await token();const[ps,gs,bs]=await Promise.all([ask('players'),ask('games'),ask('boards')]),wait=(id,b=false)=>D.out.some(o=>o.id===id&&(o.k==='board')===b);
  for(const p of ps)if(!wait(p.id))D.P[p.id]={name:p.name,gone:p.gone};
- for(const g of gs){if(wait(g.id))continue;D.games=D.games.filter(x=>x[9]!==g.id);if(!g.gone)D.games.push([...GF.map(k=>g[k]??null),g.id,g.by])}
+ for(const b of bs)if(!wait(b.id,true))boards()[b.id]=[b.l,b.r];
+ for(const g of gs){if(wait(g.id))continue;D.games=D.games.filter(x=>x[9]!==g.id);if(!g.gone)D.games.push([...GF.map(k=>g[k]??null),g.id,g.by,g.w??null])}
  D.games.sort((a,b)=>a[3]-b[3]);
- const back=l=>new Date(Date.parse(l.at(-1).saved)-10000).toISOString();if(ps.length)D.seen.players=back(ps);if(gs.length)D.seen.games=back(gs);
+ const back=l=>new Date(Date.parse(l.at(-1).saved)-10000).toISOString();if(ps.length)D.seen.players=back(ps);if(gs.length)D.seen.games=back(gs);if(bs.length)D.seen.boards=back(bs);
  for(const p of Object.values(D.P))if(p.tmp){delete p.tmp;D.out.push({k:'player',id:pid(p.name),name:p.name,gone:false});again=true}
  names()}
 let busy=null, again=false, off=false;
@@ -775,7 +792,7 @@ function resume(){G.run=true;last=performance.now();hold()}
 function press(p){
  wake();if(!G||G.flag>=0)return;
  advance();if(G.flag>=0)return draw();
- if(G.turn<0){undo=[copy(G)];G.turn=1-p;G.spent=0;resume()}
+ if(G.turn<0){undo=[copy(G)];G.white=1-p;G.turn=1-p;G.spent=0;resume()}
  else if(!G.run){resume();return draw()}
  else if(p===G.turn){
   undo.push(copy(G));if(undo.length>60)undo.shift();
@@ -845,7 +862,7 @@ function board(){
  const row=n=>{let w=0,d=0,l=0;for(const[a,b,x]of D.games)if(a===n||b===n){if(x===2)d++;else if((x?b:a)===n)w++;else l++}return{n,w,d,l}};
  const list=all.map(row).sort((a,b)=>!(a.w+a.d+a.l)-!(b.w+b.d+b.l)||b.w-a.w||a.l-b.l||b.d-a.d),same=(a,b)=>a.w===b.w&&a.l===b.l&&a.d===b.d;let rank=0;
  $('tb').innerHTML=list.map((o,i)=>{const n=o.w+o.d+o.l;if(!i||!same(o,list[i-1]))rank=i+1;return`<tr class="${n&&rank===1?'first':''}"><td>${n?rank:'–'}</td><td><button class="who" data-n="${esc(o.n)}">${esc(o.n)}</button></td><td>${o.w}</td><td>${o.d}</td><td><span>${o.l}</span>${D.names.includes(o.n)&&o.n!==A?.name?` <button class="plain" data-j="${D.names.indexOf(o.n)}" aria-label="Remove ${esc(o.n)}">Remove</button>`:''}</td></tr>`}).join('');
- $('games').innerHTML=D.games.slice(-30).reverse().map(([l,r,w,t,u])=>`<p><span>${w===2?esc(l)+' and '+esc(r)+' drew':esc(w?r:l)+' beat '+esc(w?l:r)}</span><span>${u?(w===1?[u[1],u[0]]:u).map(up).join(' and ')+', ':''}${day(t)}</span></p>`).join('')||'<p>None yet.</p>';
+ $('games').innerHTML=D.games.slice(-30).reverse().map(g=>{const[l,r,w,t,u]=g,b=boards()[g[9]],f=x=>w===1?[x[1],x[0]]:x;return`<button class="gm" data-id="${esc(g[9])}"><span>${w===2?esc(l)+' and '+esc(r)+' drew':esc(w?r:l)+' beat '+esc(w?l:r)}</span><span>${u?f(u).map(up).join(' and ')+', ':''}${day(t)}</span><em>${b?f(b).map(pts).join(' to ')+' points left':'Add the pieces left'}</em></button>`}).join('')||'<p>None yet.</p>';
  const P=[];all.forEach((x,i)=>all.slice(i+1).forEach(y=>{const a=beat(x,y),b=beat(y,x),d=drew(x,y);if(a+b+d)P.push(`<p>${esc(x)} <b>${a} : ${b}</b> ${esc(y)}${d?`, ${d} drawn`:''}</p>`)}));
  $('pairs').innerHTML=P.join('')||'<p>No games counted yet.</p>';const g=D.games.at(-1);$('last').hidden=!(g&&(A?.admin||!g[10]||g[10]===A?.uid));
  const T=D.games.reduce((s,g)=>s+(g[4]?g[4][0]+g[4][1]:0),0),dr=D.games.filter(g=>g[2]===2).length;$('sum').textContent=D.games.length?(D.games.length===1?'1 game':D.games.length+' games')+', '+long(T)+' played'+(dr?', '+dr+' drawn':''):'';$('sum').hidden=!D.games.length;
@@ -854,18 +871,43 @@ function board(){
 /* one player's numbers */
 const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}), long=ms=>{const m=Math.round(ms/60000);return m<60?m+' min':Math.floor(m/60)+' h '+m%60+' min'};
 let who='';
-function rating(){const E={};for(const[l,r,w]of D.games){const a=E[l]??1000,b=E[r]??1000,x=1/(1+10**((b-a)/400)),d=32*((w===2?.5:w===0?1:0)-x);E[l]=a+d;E[r]=b-d}return E}
+function rating(n){const E={},H=[];for(const[l,r,w,t]of D.games){const a=E[l]??1000,b=E[r]??1000,x=1/(1+10**((b-a)/400)),d=32*((w===2?.5:w===0?1:0)-x);E[l]=a+d;E[r]=b-d;if(l===n||r===n)H.push({t,o:l===n?r:l,e:E[n],d:l===n?d:-d})}return H}
 function numbers(n){
- const g=D.games.filter(x=>x[0]===n||x[1]===n).map(x=>{const i=x[0]===n?0:1;return{o:x[1-i],v:x[2]===2?'D':x[2]===i?'W':'L',u:x[4]?.[i],all:x[4]?x[4][0]+x[4][1]:null,m:x[5]?.[i],end:x[8]}});
+ const g=D.games.filter(x=>x[0]===n||x[1]===n).map(x=>{const i=x[0]===n?0:1,b=boards()[x[9]];return{took:b?15-cnt(b[1-i]):null,o:x[1-i],v:x[2]===2?'D':x[2]===i?'W':'L',u:x[4]?.[i],all:x[4]?x[4][0]+x[4][1]:null,m:x[5]?.[i],end:x[8]}});
  const c=v=>g.filter(x=>x.v===v).length,avg=l=>l.length?l.reduce((a,b)=>a+b,0)/l.length:null;
  let best=0,run=0;for(const x of g){run=x.v==='W'?run+1:0;best=Math.max(best,run)}
  let now=0;const lastV=g.at(-1)?.v;for(let i=g.length-1;i>=0&&g[i].v===lastV;i--)now++;
  const mv=g.filter(x=>x.m&&x.u!=null),mt=mv.reduce((a,x)=>a+x.u,0),mc=mv.reduce((a,x)=>a+x.m,0),wt=g.filter(x=>x.v==='W'&&x.all!=null).map(x=>x.all),al=g.filter(x=>x.all!=null).map(x=>x.all);
- return{g,W:c('W'),D:c('D'),L:c('L'),rate:g.length?Math.round(100*(c('W')+c('D')/2)/g.length):null,best,now,lastV,avg:avg(al),move:mc?mt/mc:null,fast:wt.length?Math.min(...wt):null,longest:al.length?Math.max(...al):null,time:g.filter(x=>x.v==='W'&&x.end==='time').length,flags:g.filter(x=>x.v==='L'&&x.end==='time').length,elo:Math.round(rating()[n]??1000)}}
+ return{g,W:c('W'),D:c('D'),L:c('L'),rate:g.length?Math.round(100*(c('W')+c('D')/2)/g.length):null,best,now,lastV,avg:avg(al),move:mc?mt/mc:null,fast:wt.length?Math.min(...wt):null,longest:al.length?Math.max(...al):null,time:g.filter(x=>x.v==='W'&&x.end==='time').length,flags:g.filter(x=>x.v==='L'&&x.end==='time').length,took:avg(g.filter(x=>x.took!=null).map(x=>x.took))}}
+/* the curve starts at 1000; touch it to read one game */
+let H=[],box=null;
+const plus=d=>(Math.round(d)<0?'−':'+')+Math.abs(Math.round(d));
+function curve(){
+ H=rating(who);const n=H.length,v=[1000,...H.map(h=>h.e)],lo=Math.min(...v)-6,hi=Math.max(...v)+6,X=i=>100*i/n,Y=e=>100*(hi-e)/(hi-lo);
+ $('en').textContent=n?Math.round(H[n-1].e):'–';$('ec').hidden=!n;box=n?{X,Y,n}:null;
+ $('ec').innerHTML=n?`<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Elo after each game, from 1000 to ${Math.round(H[n-1].e)}"><line x1="0" x2="100" y1="${Y(1000)}" y2="${Y(1000)}"/><path d="M${v.map((e,i)=>X(i).toFixed(2)+' '+Y(e).toFixed(2)).join('L')}"/></svg><span style="top:${Y(1000)}%">1000</span><i></i>`:'';
+ point(n)}
+function point(i){
+ if(!box){$('es').textContent='Starts at 1000 with the first game.';return}
+ const h=H[i-1],dot=$('ec').querySelector('i');dot.style.left=box.X(i)+'%';dot.style.top=box.Y(h.e)+'%';
+ $('es').textContent=i===box.n?plus(h.d)+' in the last game, best '+Math.round(Math.max(...H.map(x=>x.e))):Math.round(h.e)+' after the game against '+h.o+' on '+day(h.t)+' ('+plus(h.d)+')'}
+for(const e of['pointerdown','pointermove'])$('ec').addEventListener(e,x=>{if(!box)return;const b=$('ec').getBoundingClientRect();point(Math.max(1,Math.min(box.n,Math.round((x.clientX-b.left)/b.width*box.n))))});
+$('ec').addEventListener('pointerleave',()=>box&&point(box.n));
+/* pieces left */
+let PG=null,PV=null,pfrom='scores';
+function count(id){PG=D.games.find(g=>g[9]===id);if(!PG)return;PV=copy(boards()[id]||[FULL,FULL]);pfrom=shown;pieces();nav('pieces','on')}
+function pieces(){
+ $('pc').innerHTML=[0,1].map(p=>`<section class="card glass${PG[11]===p?' w':''}"><h2>${esc(PG[p])}</h2><p>${pts(PV[p])} points</p>${[4,3,2,1,0].map(k=>`<div class="row"><svg viewBox="-24 -98 48 106" aria-hidden="true"><use href="#p-${'pnbrq'[k]}"/></svg><span class="step"><button data-p="${p}" data-k="${k}" data-d="-1" aria-label="${NAMES[k]} of ${esc(PG[p])}, one less">−</button><output>${PV[p][k]}</output><button data-p="${p}" data-k="${k}" data-d="1" aria-label="${NAMES[k]} of ${esc(PG[p])}, one more">+</button></span></div>`).join('')}</section>`).join('')}
+$('pc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{p,k,d}=b.dataset,v=PV[p],n=v[k]+ +d;if(n<0||n>(k==='0'?8:k==='4'?9:10)||d>0&&cnt(v)>14)return;v[k]=n;b.parentNode.children[1].textContent=n;b.closest('section').querySelector('p').textContent=pts(v)+' points'});
+const leave=()=>nav(pfrom,'back');
+$('pback').addEventListener('click',leave);
+$('psave').addEventListener('click',()=>{const id=PG[9],[l,r]=PV;boards()[id]=[l,r];D.out.push({k:'board',id,l,r});sync();leave()});
+$('games').addEventListener('click',e=>{const b=e.target.closest('.gm');if(b)count(b.dataset.id)});
+const offer=id=>{if(id)dialog('Count the pieces left on the board?',[['Count',()=>count(id),'main'],['Not now',()=>{}]])};
 function stats(){
  const x=numbers(who),t=v=>v==null?'–':up(v),k={W:['win','wins'],D:['draw','draws'],L:['loss','losses']}[x.lastV];
- $('sn').textContent=who;
- $('nums').innerHTML=[[x.g.length?x.elo:'–','Rating'],[x.g.length,'Games'],[x.W+' / '+x.D+' / '+x.L,'Won, drawn, lost'],[x.rate==null?'–':x.rate+'%','Score'],[k?x.now+' '+k[x.now===1?0:1]:'–','Streak now'],[x.best||'–','Best win streak'],[x.time,'Wins on time'],[x.move==null?'–':(x.move/1000).toFixed(1)+' s','Time per move'],[t(x.fast),'Fastest win'],[t(x.avg),'Average game'],[t(x.longest),'Longest game'],[x.flags,'Lost on time']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+ $('sn').textContent=who;curve();
+ $('nums').innerHTML=[[x.g.length,'Games'],[x.W+' / '+x.D+' / '+x.L,'Won, drawn, lost'],[x.rate==null?'–':x.rate+'%','Score'],[k?x.now+' '+k[x.now===1?0:1]:'–','Streak now'],[x.best||'–','Best win streak'],[x.time,'Wins on time'],[x.move==null?'–':(x.move/1000).toFixed(1)+' s','Time per move'],[t(x.fast),'Fastest win'],[t(x.avg),'Average game'],[t(x.longest),'Longest game'],[x.flags,'Lost on time'],[x.took==null?'–':+x.took.toFixed(1),'Pieces taken']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
  $('form').innerHTML=x.g.slice(-10).reverse().map(y=>`<i class="${y.v}" title="against ${esc(y.o)}" aria-label="${{W:'Won',D:'Drawn',L:'Lost'}[y.v]} against ${esc(y.o)}">${y.v}</i>`).join('')||'None yet.';
  $('vs').innerHTML=[...new Set(x.g.map(y=>y.o))].map(o=>{const a=beat(who,o),b=beat(o,who),d=drew(who,o);return`<p><span>${esc(o)}</span><span><b>${a} : ${b}</b>${d?`, ${d} drawn`:''}</span></p>`}).join('')||'<p>Nobody yet.</p>'}
 /* log-in page: log in, choose the code the first time, or change it */
@@ -886,9 +928,9 @@ $('lno').addEventListener('click',()=>how==='change'?nav('scores','back'):gate(h
 let shownPw=false;
 $('out').addEventListener('click',async()=>{await sync();const q=D.out.length+D.stuck.length;
  if(q)return dialog('Some results are only on this phone. Go online before you log out.',[['OK',()=>{},'main']]);
- dialog('Log out on this phone?',[['Log out',()=>{A=null;G=null;S.L=S.R=null;D={v:2,names:[],games:[],P:{},out:[],stuck:[],seen:{}};localStorage.removeItem(LKEY);reset();show('login')},'main'],['Cancel',()=>{}]])});
+ dialog('Log out on this phone?',[['Log out',()=>{A=null;G=null;S.L=S.R=null;D={v:2,names:[],games:[],P:{},B:{},out:[],stuck:[],seen:{}};localStorage.removeItem(LKEY);reset();show('login')},'main'],['Cancel',()=>{}]])});
 $('sback').addEventListener('click',()=>nav('scores','back'));
-function show(v){if(!A)v='login';if(v==='login'&&!shownPw)gate();shownPw=false;$('login').hidden=v!=='login';$('stats').hidden=v!=='stats';if(v==='stats')stats();shown=v;if(v==='login'){for(const i of['scores','custom','setup','clock'])$(i).hidden=true;return save()}if(v==='scores'&&off!==null)setTimeout(sync);$('scores').hidden=v!=='scores';$('custom').hidden=v!=='custom';$('setup').hidden=v!=='setup';$('clock').hidden=v!=='clock';v==='clock'?draw():v==='scores'?board():form();save()}
+function show(v){if(!A)v='login';if(v==='login'&&!shownPw)gate();shownPw=false;$('login').hidden=v!=='login';$('stats').hidden=v!=='stats';$('pieces').hidden=v!=='pieces';if(v==='stats')stats();shown=v;if(v==='login'){for(const i of['scores','custom','setup','clock'])$(i).hidden=true;return save()}if(v==='scores'&&off!==null)setTimeout(sync);$('scores').hidden=v!=='scores';$('custom').hidden=v!=='custom';$('setup').hidden=v!=='setup';$('clock').hidden=v!=='clock';v==='clock'?draw():v==='scores'?board():form();save()}
 const move=(list,v,d)=>{let k=list.findIndex(n=>n>=v);if(k<0)k=list.length-1;return list[Math.max(0,Math.min(list.length-1,k+d))]};
 for(const[k,l]of[['a',T],['b',T],['i',I],['x',X]])for(const[s,d]of[['-',-1],['+',1]]){
  const b=$(k+s);let tm=0;
@@ -922,9 +964,9 @@ $('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 const alive=()=>G&&G.turn>=0&&G.flag<0;let away=0;
 const ended=()=>{if(alive()&&both()&&$('ask').hidden)finish(()=>{G=null;undo=[];nav('scores','back')},'This game is not finished yet. Who won?')};
 function finish(fn,q){
- if(G.turn<0||G.flag>=0)return fn();
+ if(G.turn<0||G.flag>=0){const id=G.counted;fn();return offer(id)}
  if(G.run)pause();if(G.flag>=0)return;
- const end=res=>()=>{record(res);save();fn()};
+ const end=res=>()=>{const id=record(res);save();fn();offer(id)};
  dialog(both()?q||'Who won?':'End this game?',both()?[[S.L,end(0),'main'],[S.R,end(1),'main'],['Draw',end(2)],['Don’t count it',fn],['Keep playing',()=>{},'wide']]:[['End game',fn,'main'],['Keep playing',()=>{}]])}
 $('reset').addEventListener('click',()=>finish(()=>{G=fresh();undo=[];save();draw()}));
 $('menu').addEventListener('click',()=>finish(()=>{G=null;undo=[];nav('setup','back')}));

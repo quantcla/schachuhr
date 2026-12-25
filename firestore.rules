@@ -9,6 +9,9 @@ service cloud.firestore {
     function txt(v)   { return v is string && v.size() > 0 && v.size() <= 14; }
     function pair(v)  { return v is list && v.size() == 2 && v[0] is number && v[1] is number && v[0] >= 0 && v[1] >= 0; }
 
+    function few(n)   { return n is int && n >= 0 && n <= 10; }
+    function five(v)  { return v is list && v.size() == 5 && few(v[0]) && few(v[1]) && few(v[2]) && few(v[3]) && few(v[4]); }
+
     match /players/{id} {
       allow read: if member();
       allow create, update: if member() && now()
@@ -19,7 +22,7 @@ service cloud.firestore {
     match /games/{id} {
       allow read: if member();
       allow create: if member() && now()
-        && request.resource.data.keys().hasOnly(['l', 'r', 'res', 'at', 'used', 'moves', 'base', 'mode', 'end', 'by', 'gone', 'saved'])
+        && request.resource.data.keys().hasOnly(['l', 'r', 'res', 'at', 'used', 'moves', 'base', 'mode', 'end', 'w', 'by', 'gone', 'saved'])
         && request.resource.data.by == request.auth.uid
         && txt(request.resource.data.l) && txt(request.resource.data.r) && request.resource.data.l != request.resource.data.r
         && request.resource.data.res in [0, 1, 2]
@@ -28,11 +31,21 @@ service cloud.firestore {
         && (!('moves' in request.resource.data) || pair(request.resource.data.moves))
         && (!('base' in request.resource.data) || request.resource.data.base is int)
         && (!('mode' in request.resource.data) || request.resource.data.mode in ['none', 'inc', 'delay', 'bron', 'glass'])
-        && (!('end' in request.resource.data) || request.resource.data.end in ['time', 'told']);
+        && (!('end' in request.resource.data) || request.resource.data.end in ['time', 'told'])
+        && (!('w' in request.resource.data) || request.resource.data.w in [0, 1]);
       // a counted game never changes; it can only be taken back
       allow update: if member() && now() && (resource.data.by == request.auth.uid || admin())
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['gone', 'saved'])
         && request.resource.data.gone == true;
+    }
+    // pieces left at the end of a game; anyone of the three can count again
+    match /boards/{id} {
+      allow read: if member();
+      allow create, update: if member() && now()
+        && request.resource.data.keys().hasOnly(['l', 'r', 'by', 'saved'])
+        && request.resource.data.by == request.auth.uid
+        && five(request.resource.data.l) && five(request.resource.data.r)
+        && exists(/databases/$(db)/documents/games/$(id));
     }
   }
 }
