@@ -74,10 +74,17 @@ th:nth-child(n+3),td:nth-child(n+3){width:13%}
 th:nth-child(-n+2),td:nth-child(-n+2){text-align:left;overflow-wrap:anywhere}th:first-child,td:first-child{width:calc(var(--l) + 36px);padding-left:var(--l);padding-right:0}td:first-child{color:var(--muted)}
 th:last-child,td:last-child{padding-right:var(--r)}
 td:nth-child(3){font-weight:600}.first td{background:rgba(252,247,238,.75);font-size:22px;height:50px}.first td:first-child{color:var(--ink);font-weight:600;box-shadow:inset 5px 0 var(--gold)}
-#tb button{display:none;font-size:15px;min-height:36px;padding:2px 10px;margin-left:8px}.edit #tb button{display:inline-block}.edit #tb td:last-child span{display:none}.edit th:last-child{visibility:hidden}
-#past{display:none;grid-template-columns:1fr 1fr;gap:24px;padding:14px var(--r) 14px var(--l)}.hist #past{display:grid}.hist table{display:none}
+#tb button{display:none;font-size:15px;min-height:36px;padding:2px 10px;margin-left:8px}.edit #tb button:not(.who){display:inline-block}.edit #tb td:last-child span{display:none}.edit th:last-child{visibility:hidden}
+#past{display:none;grid-template-columns:1fr 1fr;gap:24px;padding:14px var(--r) 14px var(--l)}.hist #past{display:grid}.hist table,.hist #note{display:none}
 #past p{margin:6px 0 0}#pairs b{font-weight:600}#last{margin-top:12px}
 #games p{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}#games span+span{color:var(--muted);white-space:nowrap}
+/* log-in and player pages */
+#login{height:100%;overflow-y:auto;display:grid;place-items:center;padding:20px}#lf{width:min(340px,100%);display:flex;flex-direction:column;gap:10px}#lf .logo{height:58px;width:42px;margin:0 auto}#lf h1{text-align:center;flex:none;margin-bottom:6px}#lf input{flex:none;min-height:52px;font-size:18px}#lgo{min-height:52px;font-size:18px}#lerr{margin:0;min-height:1.4em;text-align:center;color:var(--rust)}
+#stats{height:100%;display:flex;flex-direction:column}#nums{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:18px 12px}#nums b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}#nums span{color:var(--muted);font-size:14px}
+#form{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#form i{font-style:normal;font-weight:600;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--tan)}#form .W{background:var(--action);color:#fff}#form .L{background:none;border:1px solid var(--edge);color:var(--muted)}
+#vs p{margin:6px 0 0;display:flex;justify-content:space-between;gap:12px}#vs b{font-weight:600}#sum{color:var(--muted)}
+#note{margin:10px var(--r) 0 var(--l);color:var(--rust)}#me{display:none;flex-wrap:wrap;align-items:center;gap:8px;padding:14px var(--r) 14px var(--l);color:var(--muted)}#me span{flex:1 0 100%}#me button{color:var(--ink)}.edit #me{display:flex}.hist #me{display:none}
+#tb .who{display:block;font:inherit;font-weight:inherit;min-height:44px;margin:0;padding:0;text-align:left;border:0;width:100%;overflow-wrap:anywhere}#tb .who:active{transform:scale(.98)}
 /* scene */
 @keyframes fl{0%,100%{opacity:1}35%{opacity:.82}60%{opacity:.95}80%{opacity:.76}}@keyframes tw{50%{opacity:.45}}@keyframes sn{to{transform:translateY(286px)}}@keyframes st{50%{transform:translateY(-5px);opacity:.3}}
 .fl{animation:fl 2.6s ease-in-out infinite}.tw{animation:tw 3s ease-in-out infinite}.snow{animation:sn 16s linear infinite}.steam{animation:st 4s ease-in-out infinite}
@@ -111,7 +118,7 @@ details[open]>:not(summary),#rowb,#rowi{animation:in .25s cubic-bezier(.2,.8,.3,
 @media(orientation:portrait){
  #clock .top{top:44px}#mid{padding:5px 3px}#mid button{margin:0 2px}#mid button[hidden]{height:52px;width:0;margin:0}
  #clock{flex-direction:column}#h0 .in{transform:rotate(180deg)}#mid{flex-direction:row}#h1::before{width:100%;height:1px}
- .two{grid-template-columns:1fr}#presets{grid-template-columns:repeat(3,1fr)}#start{display:flex;flex-direction:column-reverse}
+ #nums{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}#presets{grid-template-columns:repeat(3,1fr)}#start{display:flex;flex-direction:column-reverse}
  #past{grid-template-columns:1fr;gap:16px}#scene{height:50%}#scores h1{display:none}#scores .home{margin-right:auto}.adding .home{display:none}.ic{width:40px}:root{--l:20px;--r:20px}th:nth-child(n+3),td:nth-child(n+3){width:17%;padding-left:4px}td{height:54px}.first td{height:66px;font-size:24px}
  .top,.bot{padding-inline:20px}.bot{bottom:max(24px,env(safe-area-inset-bottom))}
 }
@@ -126,6 +133,19 @@ details[open]>:not(summary),#rowb,#rowi{animation:in .25s cubic-bezier(.2,.8,.3,
  #rank th:last-child,#rank td:last-child{width:calc(14.5vw - 4px);padding-right:7.5vw}#scores.edit #rank th:last-child,#scores.edit #rank td:last-child{width:17vw;padding-right:4.5vw}
  #past{grid-template-columns:1fr;gap:16px;padding-right:15%}
 }
+/* big screens, like the open iPhone Duo (about 890 x 626, either way round) */
+@media(min-width:600px) and (min-height:560px){
+ .ic,.home{width:52px}button{min-height:50px}.logo{height:40px;width:29px}h1{font-size:30px}
+ .pg>div{gap:24px}select{height:70px;font-size:24px}#presets{gap:12px}#presets button{min-height:84px;font-size:22px}#go,#own{min-height:66px;font-size:20px}
+ .row,summary{min-height:64px}.step button{width:54px}.step output{width:92px;font-size:20px}
+ #mid button{width:64px;height:64px}#mid svg{width:28px;height:28px}.top b{font-size:28px}.top i,.bot{font-size:18px}
+ #rank th,#rank td{font-size:21px}#rank td{height:62px}#rank .first td{height:78px;font-size:27px}
+ #nums{gap:30px 16px}#nums b{font-size:34px}#nums span{font-size:16px}
+}
+@media(min-width:600px) and (min-height:560px) and (orientation:portrait){#presets{grid-template-columns:repeat(3,1fr)}#mid button[hidden]{height:64px;width:0}}
+@media(min-width:600px) and (min-height:560px) and (orientation:landscape){#mid button[hidden]{height:0}}
+/* the closed Duo is short for its width */
+@media(orientation:portrait) and (max-height:700px){#scene{height:44%}}
 @media(prefers-reduced-transparency:reduce){.glass,#mid{background:var(--cream)}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 /* going from page to page: the bar and the rook stay, the page behind moves */
@@ -167,6 +187,19 @@ th svg{width:21px;height:21px;margin:0 0 0 auto}th{vertical-align:middle}
  </div>
  </div></div></main>
 
+<main id="login" hidden><form id="lf">
+ <svg class="logo" viewBox="126 100 260 356" aria-hidden="true"><g><path d="M168 108h38v30h29v-30h42v30h29v-30h38v66l-16 62H184l-16-62z"/><rect x="172" y="246" width="168" height="24" rx="12"/><path d="M204 280h104c4 46 16 72 34 96H170c18-24 30-50 34-96z"/><rect x="146" y="384" width="220" height="30" rx="13"/><rect x="132" y="420" width="248" height="28" rx="8"/></g></svg>
+ <h1 id="lh">Chess clock</h1>
+ <input id="user" aria-label="Name" placeholder="Name" autocomplete="username" autocapitalize="words" autocorrect="off" spellcheck="false" required>
+ <input id="pw" type="password" aria-label="Password" placeholder="Password" autocomplete="current-password" required>
+ <input id="pw2" type="password" aria-label="New password" placeholder="New password" autocomplete="new-password" minlength="6" hidden>
+ <button class="main" id="lgo">Log in</button><button type="button" class="plain" id="lno" hidden>Cancel</button>
+ <p id="lerr" role="alert"></p></form></main>
+
+<main id="stats" hidden>
+ <header class="tbar glass"><button class="home" aria-label="Home"><svg class="logo" viewBox="126 100 260 356" aria-hidden="true"><g><path d="M168 108h38v30h29v-30h42v30h29v-30h38v66l-16 62H184l-16-62z"/><rect x="172" y="246" width="168" height="24" rx="12"/><path d="M204 280h104c4 46 16 72 34 96H170c18-24 30-50 34-96z"/><rect x="146" y="384" width="220" height="30" rx="13"/><rect x="132" y="420" width="248" height="28" rx="8"/></g></svg></button><h1 id="sn"></h1><button class="ic" id="sback" aria-label="Back to the leaderboard"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></header>
+ <div class="pg"><div><div id="nums"></div><div class="two"><section><h2>Last games</h2><div id="form"></div></section><section><h2>Against</h2><div id="vs"></div></section></div></div></div></main>
+
 <main id="scores">
  <header class="tbar glass">
   <button class="home" aria-label="Home"><svg class="logo" viewBox="126 100 260 356" aria-hidden="true"><g><path d="M168 108h38v30h29v-30h42v30h29v-30h38v66l-16 62H184l-16-62z"/><rect x="172" y="246" width="168" height="24" rx="12"/><path d="M204 280h104c4 46 16 72 34 96H170c18-24 30-50 34-96z"/><rect x="146" y="384" width="220" height="30" rx="13"/><rect x="132" y="420" width="248" height="28" rx="8"/></g></svg></button><h1>Leaderboard</h1>
@@ -177,8 +210,8 @@ th svg{width:21px;height:21px;margin:0 0 0 auto}th{vertical-align:middle}
   <button class="main" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500 19 12 7 19.500z" fill="currentColor"/></svg>Play</button>
  </header>
  <div id="rank">
-  <table><thead><tr><th aria-label="Rank"></th><th>Player</th><th aria-label="Won" title="Won"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 2.500 7l5.500 4L12 4.500 16 11l5.500-4L20 17Z" fill="currentColor"/><path d="M4.500 21h15"/></svg></th><th aria-label="Drawn" title="Drawn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.500h14M5 14.500h14"/></svg></th><th aria-label="Lost" title="Lost"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none"><g transform="translate(1.500 12.500) rotate(78)"><rect x="-6.500" y="-3" width="13" height="3" rx="1.200"/><path d="M-4.500-4H4.500L2-11.500H-2Z"/><rect x="-4" y="-13.200" width="8" height="2" rx="1"/><circle cy="-17" r="3.900"/></g></g><path d="M2 21.500h20" stroke-width="1.600"/></svg></th></tr></thead><tbody id="tb"></tbody></table>
-  <div id="past"><section><h2>Against each other</h2><div id="pairs"></div></section><section><h2>Last games</h2><div id="games"></div><button class="plain" id="last">Remove last game</button></section></div>
+  <table><thead><tr><th aria-label="Rank"></th><th>Player</th><th aria-label="Won" title="Won"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 2.500 7l5.500 4L12 4.500 16 11l5.500-4L20 17Z" fill="currentColor"/><path d="M4.500 21h15"/></svg></th><th aria-label="Drawn" title="Drawn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.500h14M5 14.500h14"/></svg></th><th aria-label="Lost" title="Lost"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none"><g transform="translate(1.500 12.500) rotate(78)"><rect x="-6.500" y="-3" width="13" height="3" rx="1.200"/><path d="M-4.500-4H4.500L2-11.500H-2Z"/><rect x="-4" y="-13.200" width="8" height="2" rx="1"/><circle cy="-17" r="3.900"/></g></g><path d="M2 21.500h20" stroke-width="1.600"/></svg></th></tr></thead><tbody id="tb"></tbody></table><p id="note" hidden></p><div id="me"><span id="who"></span><button class="plain" id="chpw">Change password</button><button class="plain" id="out">Log out</button></div>
+  <div id="past"><section><h2>Against each other</h2><div id="pairs"></div></section><section><h2>Last games</h2><p id="sum"></p><div id="games"></div><button class="plain" id="last">Remove last game</button></section></div>
  </div>
  <svg id="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><clipPath id="pane"><rect x="452" y="56" width="296" height="286"/></clipPath>
@@ -623,7 +656,7 @@ th svg{width:21px;height:21px;margin:0 0 0 auto}th{vertical-align:middle}
 <div id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="q"><div><p id="q"></p><div id="opts"></div></div></div>
 
 <script>{
-const $=i=>document.getElementById(i), KEY='chess-clock-2', SKEY='chess-clock-scores';
+const $=i=>document.getElementById(i), KEY='chess-clock-2', SKEY='chess-clock-scores', LKEY='chess-clock-login';
 const PRE=[300,600,900,1800,3600];
 const MODES={
  none:['None','Normal chess: your time only runs down.'],
@@ -633,7 +666,7 @@ const MODES={
  glass:['Hourglass','The time you use goes to your opponent.']};
 const T=[15,30,45,60,90];for(let m=2;m<=30;m++)T.push(m*60);for(let m=35;m<=180;m+=5)T.push(m*60);
 const I=[1,2,3,4,5,6,7,8,9,10,12,15,20,25,30,45,60], X=[0,5,10,15,20,30,45,60];
-let S={open:false,a:600,b:600,odd:false,mode:'none',i:3,x:0,snd:true,L:'Lukas',R:'Antonio'}, D={names:['Lukas','Antonio','Papa'],games:[]}, G=null, undo=[], last=0, shown='scores', ac=null, lock=null;
+let S={open:false,a:600,b:600,odd:false,mode:'none',i:3,x:0,snd:true,L:null,R:null}, D={v:2,names:[],games:[],P:{},out:[],stuck:[],seen:{}}, A=null, G=null, undo=[], last=0, shown='scores', ac=null, lock=null;
 
 const fresh=()=>({left:S.open?[0,0]:[S.a*1000,(S.odd?S.b:S.a)*1000],used:[0,0],moves:[0,0],turn:-1,run:false,spent:0,flag:-1,warned:[false,false]});
 const copy=g=>JSON.parse(JSON.stringify(g));
@@ -643,7 +676,68 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify({...pack(),D:undefin
 /* players: a game is [left, right, result, time], result 0 left won, 1 right won, 2 draw */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const both=()=>!!(S.L&&S.R), nm=p=>p?S.R:S.L;
-const record=res=>{if(both())D.games.push([S.L,S.R,res,Date.now(),G.used.map(Math.round)])};
+/* a game also keeps [5] moves, [6] minutes as seconds (0 no limit), [7] mode, [8] how it ended, [9] its id, [10] who saved it */
+const newId=()=>[...crypto.getRandomValues(new Uint8Array(15))].map(b=>'abcdefghijklmnopqrstuvwxyz234567'[b&31]).join('');
+const record=(res,end='told')=>{if(!both())return null;const id=newId();D.games.push([S.L,S.R,res,Date.now(),G.used.map(Math.round),[...G.moves],S.open?0:S.a,S.open?'none':S.mode,end,id,A?.uid]);D.out.push({k:'add',id});sync();return id};
+const take=id=>{D.games=D.games.filter(g=>g[9]!==id);D.out.push({k:'del',id});sync()};
+
+/* online: log-in and the shared list. Everything is kept on the phone first and sent when there is internet */
+const DEV=location.hostname==='127.0.0.1', FB={key:'AIzaSyDdrM4LHii3vYQYvE7pXGmRMcBdejR1QyI',p:'schachuhr-6d322d'};
+const U=DEV?{a:'http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/',t:'http://127.0.0.1:9099/securetoken.googleapis.com/v1/',f:'http://127.0.0.1:8080/v1/'}:{a:'https://identitytoolkit.googleapis.com/v1/',t:'https://securetoken.googleapis.com/v1/',f:'https://firestore.googleapis.com/v1/'};
+const ROOT='projects/'+FB.p+'/databases/(default)/documents', MAIL=n=>n.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-')+'@'+FB.p+'.firebaseapp.com';
+async function call(url,body,token){
+ let q,j;try{q=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body),signal:AbortSignal.timeout?.(12000)});j=await q.json()}catch{throw{net:true}}
+ if(q.ok)return j;const e=(Array.isArray(j)?j[0]:j)?.error||{};throw{net:q.status>=500||q.status===429,code:q.status,msg:String(e.message||''),st:e.status}}
+function keep(r){ /* what the log-in answer says about this person */
+ const c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.id.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))));
+ if(!c.member)throw{msg:'NOT_A_MEMBER'};
+ A={uid:c.user_id||c.sub,name:c.name||'',admin:!!c.admin,players:c.players||[],id:r.id,rt:r.rt,exp:Date.now()+r.s*1000};localStorage.setItem(LKEY,JSON.stringify(A))}
+const signIn=async(n,p)=>{const r=await call(U.a+'accounts:signInWithPassword?key='+FB.key,{email:MAIL(n),password:p,returnSecureToken:true});return{id:r.idToken,rt:r.refreshToken,s:+r.expiresIn}};
+async function token(){
+ if(A.exp-90000>Date.now())return A.id;
+ try{const r=await call(U.t+'token?key='+FB.key,{grant_type:'refresh_token',refresh_token:A.rt});keep({id:r.id_token,rt:r.refresh_token,s:+r.expires_in})}
+ catch(e){if(/TOKEN_EXPIRED|INVALID_REFRESH|USER_DISABLED|USER_NOT_FOUND|NOT_A_MEMBER/.test(e.msg||''))throw{out:true};throw e.net===undefined?{net:true}:e}
+ return A.id}
+const val=v=>typeof v==='string'?{stringValue:v}:typeof v==='boolean'?{booleanValue:v}:Array.isArray(v)?{arrayValue:{values:v.map(val)}}:{integerValue:String(Math.round(v))};
+const unval=v=>v===undefined?null:'stringValue'in v?v.stringValue:'booleanValue'in v?v.booleanValue:'arrayValue'in v?(v.arrayValue.values||[]).map(unval):'timestampValue'in v?v.timestampValue:Number(v.integerValue??v.doubleValue);
+const GF=['l','r','res','at','used','moves','base','mode','end'], pid=n=>'p-'+encodeURIComponent(n.toLowerCase());
+async function send(o){
+ const w={updateTransforms:[{fieldPath:'saved',setToServerValue:'REQUEST_TIME'}]};let f;
+ if(o.k==='add'){const g=o.g||D.games.find(x=>x[9]===o.id);if(!g)return;f={by:A.uid,gone:false};GF.forEach((k,i)=>{if(g[i]!=null)f[k]=g[i]});w.currentDocument={exists:false}}
+ else if(o.k==='del'){f={gone:true};w.updateMask={fieldPaths:['gone']};w.currentDocument={exists:true}}
+ else f={name:o.name,gone:o.gone};
+ w.update={name:ROOT+(o.k==='player'?'/players/':'/games/')+o.id,fields:Object.fromEntries(Object.entries(f).map(([k,v])=>[k,val(v)]))};
+ await call(U.f+ROOT+':commit',{writes:[w]},await token())}
+async function push(){
+ while(D.out.length){const o=D.out[0];
+  try{await send(o)}catch(e){
+   if(e.net||e.out)throw e;if(e.code===401){A.exp=0;throw{net:true}}
+   if(e.st==='ALREADY_EXISTS'||e.st==='NOT_FOUND'||e.code===409||e.code===404);
+   else if(o.k==='add')D.stuck.push(o); /* never drop a game */
+   else D.seen={}} /* not allowed: take the shared list as it is */
+  D.out.shift();save()}}
+async function pull(){
+ const ask=async(c)=>(await call(U.f+ROOT+':runQuery',{structuredQuery:{from:[{collectionId:c}],orderBy:[{field:{fieldPath:'saved'}}],...(D.seen[c]?{where:{fieldFilter:{field:{fieldPath:'saved'},op:'GREATER_THAN_OR_EQUAL',value:{timestampValue:D.seen[c]}}}}:{})}},await token())).filter(x=>x.document).map(x=>({id:x.document.name.split('/').pop(),...Object.fromEntries(Object.entries(x.document.fields).map(([k,v])=>[k,unval(v)]))}));
+ await token();const[ps,gs]=await Promise.all([ask('players'),ask('games')]),wait=id=>D.out.some(o=>o.id===id);
+ for(const p of ps)if(!wait(p.id))D.P[p.id]={name:p.name,gone:p.gone};
+ for(const g of gs){if(wait(g.id))continue;D.games=D.games.filter(x=>x[9]!==g.id);if(!g.gone)D.games.push([...GF.map(k=>g[k]??null),g.id,g.by])}
+ D.games.sort((a,b)=>a[3]-b[3]);
+ const back=l=>new Date(Date.parse(l.at(-1).saved)-10000).toISOString();if(ps.length)D.seen.players=back(ps);if(gs.length)D.seen.games=back(gs);
+ for(const p of Object.values(D.P))if(p.tmp){delete p.tmp;D.out.push({k:'player',id:pid(p.name),name:p.name,gone:false});again=true}
+ names()}
+let busy=null, again=false, off=false;
+function sync(){
+ if(!A)return;if(busy){again=true;return busy}
+ return busy=(async()=>{const n0=D.names.join('|');try{do{again=false;await push();await pull()}while(again||D.out.length);off=false}catch(e){off=true;if(e.out){A=null;localStorage.removeItem(LKEY);busy=null;if(shown!=='clock')show('login');return}if(!e.net)console.warn('sync',e.msg||e)}
+  busy=null;save();if(shown==='scores')board();else if(shown==='stats')stats();else if(shown==='setup'&&n0!==D.names.join('|'))form()})()}
+function names(){D.names=Object.values(D.P).filter(p=>!p.gone).map(p=>p.name);if(!G)for(const k of['L','R'])if(S[k]&&!D.names.includes(S[k]))S[k]=null}
+function setPlayer(name,gone){const id=pid(name);name=D.P[id]?.name||name;D.P[id]={name,gone};D.out.push({k:'player',id,name,gone});names();sync()}
+function seed(l){for(const n of l)if(n&&!D.P[pid(n)])D.P[pid(n)]={name:n,gone:false,tmp:true};names()}
+function old(k){ /* what this phone counted before there was a shared list */
+ D={v:2,names:[],games:[],P:{},out:[],stuck:[],seen:{}};
+ for(const g of k.games){const id='m'+g[3]+'-'+encodeURIComponent(g[0]+'-'+g[1]);D.games.push([g[0],g[1],g[2],g[3],g[4]||null,null,null,null,null,id,null]);D.out.push({k:'add',id})}
+ seed(k.names)}
+function hello(){seed(A.players);const l=D.names;if(!S.L&&!S.R&&!G){S.L=l.includes(A.name)?A.name:l[0]||null;S.R=l.find(n=>n!==S.L)||null}}
 const beat=(x,y)=>D.games.filter(([l,r,w])=>w===0&&l===x&&r===y||w===1&&r===x&&l===y).length;
 const drew=(x,y)=>D.games.filter(([l,r,w])=>w===2&&(l===x&&r===y||l===y&&r===x)).length;
 const wins=n=>n===1?'1 win':n+' wins';
@@ -674,7 +768,7 @@ function advance(){
  G.left[p]-=use;
  if(S.mode==='glass')G.left[1-p]+=use;
  if(G.left[p]<=10000&&!G.warned[p]&&G.left[p]>0){G.warned[p]=true;tone(880,.15);tone(880,.15,.25,.2)}
- if(G.left[p]<=0){G.left[p]=0;G.flag=p;G.run=false;release();if(both()){record(1-p);G.counted=true}for(let k=0;k<3;k++)tone(440,.35,.35,k*.4);save()}
+ if(G.left[p]<=0){G.left[p]=0;G.flag=p;G.run=false;release();G.counted=record(1-p,'time');for(let k=0;k<3;k++)tone(440,.35,.35,k*.4);save()}
 }
 function resume(){G.run=true;last=performance.now();hold()}
 function press(p){
@@ -749,11 +843,46 @@ function board(){
  const all=[...new Set([...D.names,...D.games.flatMap(g=>[g[0],g[1]])])];
  const row=n=>{let w=0,d=0,l=0;for(const[a,b,x]of D.games)if(a===n||b===n){if(x===2)d++;else if((x?b:a)===n)w++;else l++}return{n,w,d,l}};
  const list=all.map(row).sort((a,b)=>!(a.w+a.d+a.l)-!(b.w+b.d+b.l)||b.w-a.w||a.l-b.l||b.d-a.d),same=(a,b)=>a.w===b.w&&a.l===b.l&&a.d===b.d;let rank=0;
- $('tb').innerHTML=list.map((o,i)=>{const n=o.w+o.d+o.l;if(!i||!same(o,list[i-1]))rank=i+1;return`<tr class="${n&&rank===1?'first':''}"><td>${n?rank:'–'}</td><td>${esc(o.n)}</td><td>${o.w}</td><td>${o.d}</td><td><span>${o.l}</span>${D.names.includes(o.n)?` <button class="plain" data-j="${D.names.indexOf(o.n)}" aria-label="Remove ${esc(o.n)}">Remove</button>`:''}</td></tr>`}).join('');
- $('games').innerHTML=D.games.slice(-5).reverse().map(([l,r,w,,u])=>`<p><span>${w===2?esc(l)+' and '+esc(r)+' drew':esc(w?r:l)+' beat '+esc(w?l:r)}</span><span>${u?(w===1?[u[1],u[0]]:u).map(up).join(' and '):''}</span></p>`).join('')||'<p>None yet.</p>';
+ $('tb').innerHTML=list.map((o,i)=>{const n=o.w+o.d+o.l;if(!i||!same(o,list[i-1]))rank=i+1;return`<tr class="${n&&rank===1?'first':''}"><td>${n?rank:'–'}</td><td><button class="who" data-n="${esc(o.n)}">${esc(o.n)}</button></td><td>${o.w}</td><td>${o.d}</td><td><span>${o.l}</span>${D.names.includes(o.n)&&o.n!==A?.name?` <button class="plain" data-j="${D.names.indexOf(o.n)}" aria-label="Remove ${esc(o.n)}">Remove</button>`:''}</td></tr>`}).join('');
+ $('games').innerHTML=D.games.slice(-30).reverse().map(([l,r,w,t,u])=>`<p><span>${w===2?esc(l)+' and '+esc(r)+' drew':esc(w?r:l)+' beat '+esc(w?l:r)}</span><span>${u?(w===1?[u[1],u[0]]:u).map(up).join(' and ')+', ':''}${day(t)}</span></p>`).join('')||'<p>None yet.</p>';
  const P=[];all.forEach((x,i)=>all.slice(i+1).forEach(y=>{const a=beat(x,y),b=beat(y,x),d=drew(x,y);if(a+b+d)P.push(`<p>${esc(x)} <b>${a} : ${b}</b> ${esc(y)}${d?`, ${d} drawn`:''}</p>`)}));
- $('pairs').innerHTML=P.join('')||'<p>No games counted yet.</p>';$('last').hidden=!D.games.length}
-function show(v){shown=v;$('scores').hidden=v!=='scores';$('custom').hidden=v!=='custom';$('setup').hidden=v!=='setup';$('clock').hidden=v!=='clock';v==='clock'?draw():v==='scores'?board():form();save()}
+ $('pairs').innerHTML=P.join('')||'<p>No games counted yet.</p>';const g=D.games.at(-1);$('last').hidden=!(g&&(A?.admin||!g[10]||g[10]===A?.uid));
+ const T=D.games.reduce((s,g)=>s+(g[4]?g[4][0]+g[4][1]:0),0),dr=D.games.filter(g=>g[2]===2).length;$('sum').textContent=D.games.length?(D.games.length===1?'1 game':D.games.length+' games')+', '+long(T)+' played'+(dr?', '+dr+' drawn':''):'';$('sum').hidden=!D.games.length;
+ const q=D.stuck.length+D.out.filter(o=>o.k==='add').length;$('note').hidden=!(off&&q||D.stuck.length);$('note').textContent=(q===1?'1 game is':q+' games are')+' only on this phone until it is online.';
+ $('who').textContent='Logged in as '+(A?.name||'')}
+/* one player's numbers */
+const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}), long=ms=>{const m=Math.round(ms/60000);return m<60?m+' min':Math.floor(m/60)+' h '+m%60+' min'};
+let who='';
+function rating(){const E={};for(const[l,r,w]of D.games){const a=E[l]??1000,b=E[r]??1000,x=1/(1+10**((b-a)/400)),d=32*((w===2?.5:w===0?1:0)-x);E[l]=a+d;E[r]=b-d}return E}
+function numbers(n){
+ const g=D.games.filter(x=>x[0]===n||x[1]===n).map(x=>{const i=x[0]===n?0:1;return{o:x[1-i],v:x[2]===2?'D':x[2]===i?'W':'L',u:x[4]?.[i],all:x[4]?x[4][0]+x[4][1]:null,m:x[5]?.[i],end:x[8]}});
+ const c=v=>g.filter(x=>x.v===v).length,avg=l=>l.length?l.reduce((a,b)=>a+b,0)/l.length:null;
+ let best=0,run=0;for(const x of g){run=x.v==='W'?run+1:0;best=Math.max(best,run)}
+ let now=0;const lastV=g.at(-1)?.v;for(let i=g.length-1;i>=0&&g[i].v===lastV;i--)now++;
+ const mv=g.filter(x=>x.m&&x.u!=null),mt=mv.reduce((a,x)=>a+x.u,0),mc=mv.reduce((a,x)=>a+x.m,0),wt=g.filter(x=>x.v==='W'&&x.all!=null).map(x=>x.all),al=g.filter(x=>x.all!=null).map(x=>x.all);
+ return{g,W:c('W'),D:c('D'),L:c('L'),rate:g.length?Math.round(100*(c('W')+c('D')/2)/g.length):null,best,now,lastV,avg:avg(al),move:mc?mt/mc:null,fast:wt.length?Math.min(...wt):null,longest:al.length?Math.max(...al):null,time:g.filter(x=>x.v==='W'&&x.end==='time').length,flags:g.filter(x=>x.v==='L'&&x.end==='time').length,elo:Math.round(rating()[n]??1000)}}
+function stats(){
+ const x=numbers(who),t=v=>v==null?'–':up(v),k={W:['win','wins'],D:['draw','draws'],L:['loss','losses']}[x.lastV];
+ $('sn').textContent=who;
+ $('nums').innerHTML=[[x.g.length?x.elo:'–','Rating'],[x.g.length,'Games'],[x.W+' / '+x.D+' / '+x.L,'Won, drawn, lost'],[x.rate==null?'–':x.rate+'%','Score'],[k?x.now+' '+k[x.now===1?0:1]:'–','Streak now'],[x.best||'–','Best win streak'],[x.time,'Wins on time'],[x.move==null?'–':(x.move/1000).toFixed(1)+' s','Time per move'],[t(x.fast),'Fastest win'],[t(x.avg),'Average game'],[t(x.longest),'Longest game'],[x.flags,'Lost on time']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+ $('form').innerHTML=x.g.slice(-10).reverse().map(y=>`<i class="${y.v}" title="against ${esc(y.o)}" aria-label="${{W:'Won',D:'Drawn',L:'Lost'}[y.v]} against ${esc(y.o)}">${y.v}</i>`).join('')||'None yet.';
+ $('vs').innerHTML=[...new Set(x.g.map(y=>y.o))].map(o=>{const a=beat(who,o),b=beat(o,who),d=drew(who,o);return`<p><span>${esc(o)}</span><span><b>${a} : ${b}</b>${d?`, ${d} drawn`:''}</span></p>`}).join('')||'<p>Nobody yet.</p>'}
+/* log-in page, also used to change the password */
+let chg=false;
+function gate(c=false){chg=c;$('lh').textContent=c?'Change password':'Chess clock';$('user').hidden=c;$('user').required=!c;$('pw').placeholder=c?'Current password':'Password';$('pw2').hidden=!c;$('pw2').required=c;$('lno').hidden=!c;$('lgo').textContent=c?'Save':'Log in';$('pw').value=$('pw2').value='';$('lerr').textContent=''}
+$('lf').addEventListener('submit',async e=>{e.preventDefault();$('lgo').disabled=true;$('lerr').textContent='';
+ try{let r=await signIn(chg?A.name:$('user').value,$('pw').value);
+  if(chg){const q=await call(U.a+'accounts:update?key='+FB.key,{idToken:r.id,password:$('pw2').value,returnSecureToken:true});r={id:q.idToken||r.id,rt:q.refreshToken||r.rt,s:+(q.expiresIn||r.s)}}
+  keep(r);$('pw').value=$('pw2').value='';document.activeElement?.blur();hello();reset();nav('scores',chg?'back':'on');sync()}
+ catch(x){const m=x.msg||'';$('lerr').textContent=x.net?'No internet. Please try again.':/TOO_MANY/.test(m)?'Too many tries. Wait a few minutes.':/WEAK/.test(m)?'Use at least 6 characters.':chg?'The current password is not right.':'Name or password is not right.';if(!x.net&&!m)console.warn(x)}
+ $('lgo').disabled=false});
+$('lno').addEventListener('click',()=>nav('scores','back'));$('chpw').addEventListener('click',()=>{gate(true);shownPw=true;nav('login','on')});
+let shownPw=false;
+$('out').addEventListener('click',async()=>{await sync();const q=D.out.length+D.stuck.length;
+ if(q)return dialog('Some results are only on this phone. Go online before you log out.',[['OK',()=>{},'main']]);
+ dialog('Log out on this phone?',[['Log out',()=>{A=null;G=null;S.L=S.R=null;D={v:2,names:[],games:[],P:{},out:[],stuck:[],seen:{}};localStorage.removeItem(LKEY);reset();show('login')},'main'],['Cancel',()=>{}]])});
+$('sback').addEventListener('click',()=>nav('scores','back'));
+function show(v){if(!A)v='login';if(v==='login'&&!shownPw)gate();shownPw=false;$('login').hidden=v!=='login';$('stats').hidden=v!=='stats';if(v==='stats')stats();shown=v;if(v==='login'){for(const i of['scores','custom','setup','clock'])$(i).hidden=true;return save()}if(v==='scores'&&off!==null)setTimeout(sync);$('scores').hidden=v!=='scores';$('custom').hidden=v!=='custom';$('setup').hidden=v!=='setup';$('clock').hidden=v!=='clock';v==='clock'?draw():v==='scores'?board():form();save()}
 const move=(list,v,d)=>{let k=list.findIndex(n=>n>=v);if(k<0)k=list.length-1;return list[Math.max(0,Math.min(list.length-1,k+d))]};
 for(const[k,l]of[['a',T],['b',T],['i',I],['x',X]])for(const[s,d]of[['-',-1],['+',1]]){
  const b=$(k+s);let tm=0;
@@ -771,37 +900,44 @@ const reset=()=>{mark('edit','edit',false);mark('hist','hist',false);mark('addin
 $('plus').addEventListener('click',()=>{const on=!has('adding');reset();mark('adding','plus',on);if(on)$('name').focus()});
 $('hist').addEventListener('click',()=>{const on=!has('hist');reset();mark('hist','hist',on);$('rank').scrollTop=0});
 $('edit').addEventListener('click',()=>{const on=!has('edit');reset();mark('edit','edit',on)});
-$('add').addEventListener('submit',e=>{e.preventDefault();const n=$('name').value.trim();if(n&&!D.names.some(x=>x.toLowerCase()===n.toLowerCase()))D.names.push(n);$('name').value='';$('name').blur();reset();board();save()});
-$('tb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=D.names[b.dataset.j];dialog('Remove '+n+' from the players? Games already counted stay.',[['Remove',()=>{D.names=D.names.filter(x=>x!==n);if(S.L===n)S.L=null;if(S.R===n)S.R=null;board();save()},'main'],['Cancel',()=>{}]])});
-$('last').addEventListener('click',()=>{const g=D.games.at(-1);if(g)dialog('Remove the last game, '+g[0]+' against '+g[1]+(g[2]===2?', a draw?':', won by '+g[g[2]]+'?'),[['Remove',()=>{D.games.pop();board();save()},'main'],['Cancel',()=>{}]])});
+$('add').addEventListener('submit',e=>{e.preventDefault();const n=$('name').value.trim();if(n&&!D.names.some(x=>x.toLowerCase()===n.toLowerCase()))setPlayer(n,false);$('name').value='';$('name').blur();reset();board();save()});
+$('tb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.n!==undefined){who=b.dataset.n;return nav('stats','on')}const n=D.names[b.dataset.j];dialog('Remove '+n+' from the players? Games already counted stay.',[['Remove',()=>{if(S.L===n)S.L=null;if(S.R===n)S.R=null;setPlayer(n,true);board();save()},'main'],['Cancel',()=>{}]])});
+$('last').addEventListener('click',()=>{const g=D.games.at(-1);if(g)dialog('Remove the last game, '+g[0]+' against '+g[1]+(g[2]===2?', a draw?':', won by '+g[g[2]]+'?'),[['Remove',()=>{take(g[9]);board();save()},'main'],['Cancel',()=>{}]])});
 $('even').addEventListener('click',()=>{S.odd=!S.odd;S.b=S.a;form();save()});
 for(const b of['go','cgo'])$(b).addEventListener('click',()=>{wake();G=fresh();undo=[];nav('clock','on')});
 
 for(const p of[0,1]){$('h'+p).addEventListener('pointerdown',e=>{e.preventDefault();press(p)});$('h'+p).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();press(p)}})}
 $('pause').addEventListener('click',()=>{wake();pause()});
-$('undo').addEventListener('click',()=>{if(!undo.length)return;if(G.counted)D.games.pop();G=undo.pop();G.run=false;release();save();draw()});
+$('undo').addEventListener('click',()=>{if(!undo.length)return;if(G.counted)take(G.counted);G=undo.pop();G.run=false;release();save();draw()});
 $('snd').addEventListener('click',()=>{wake();S.snd=!S.snd;tone(660,.1);save();draw()});
 let opts=[];
 function dialog(q,o){opts=o;$('q').textContent=q;$('opts').innerHTML=o.map(([t,,c],j)=>`<button data-j="${j}" class="${c||'plain'}">${esc(t)}</button>`).join('');$('ask').hidden=false;$('opts').lastElementChild.focus()}
 $('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('ask').hidden=true;opts[b.dataset.j][1]()}});
-function finish(fn){
+const alive=()=>G&&G.turn>=0&&G.flag<0;let away=0;
+const ended=()=>{if(alive()&&both()&&$('ask').hidden)finish(()=>{G=null;undo=[];nav('scores','back')},'This game is not finished yet. Who won?')};
+function finish(fn,q){
  if(G.turn<0||G.flag>=0)return fn();
  if(G.run)pause();if(G.flag>=0)return;
- const end=res=>()=>{record(res);fn()};
- dialog(both()?'Who won?':'End this game?',both()?[[S.L,end(0),'main'],[S.R,end(1),'main'],['Draw',end(2)],['Don’t count it',fn],['Keep playing',()=>{},'wide']]:[['End game',fn,'main'],['Keep playing',()=>{}]])}
+ const end=res=>()=>{record(res);save();fn()};
+ dialog(both()?q||'Who won?':'End this game?',both()?[[S.L,end(0),'main'],[S.R,end(1),'main'],['Draw',end(2)],['Don’t count it',fn],['Keep playing',()=>{},'wide']]:[['End game',fn,'main'],['Keep playing',()=>{}]])}
 $('reset').addEventListener('click',()=>finish(()=>{G=fresh();undo=[];save();draw()}));
 $('menu').addEventListener('click',()=>finish(()=>{G=null;undo=[];nav('setup','back')}));
 addEventListener('keydown',e=>{if(e.code==='Space'&&shown==='clock'&&$('ask').hidden){e.preventDefault();if(!e.repeat&&G.turn>=0)press(G.turn)}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&G?.run){advance();G.run=false;release();save();draw()}});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){away=Date.now();if(G?.run){advance();G.run=false;release();save();draw()}}
+ else{sync();if(shown==='clock'&&away&&Date.now()-away>120000)ended()}});
+addEventListener('online',()=>sync());setInterval(()=>{if(!document.hidden&&!G?.run)sync()},60000);
 document.addEventListener('contextmenu',e=>e.preventDefault());
 
 function start(d){
  const kept=!!(d&&d.S); /* updated while open: stay on the page; opened afresh: home */
  if(!kept){try{d=JSON.parse(localStorage.getItem(KEY))}catch{}}
  let k=d?.D;try{k=JSON.parse(localStorage.getItem(SKEY))||k}catch{}
- if(k&&Array.isArray(k.names)&&Array.isArray(k.games))D=k;
+ if(k&&Array.isArray(k.names)&&Array.isArray(k.games)){if(k.v===2){D=k;D.out.push(...D.stuck.splice(0))}else old(k)}
+ try{A=JSON.parse(localStorage.getItem(LKEY))}catch{}
  if(d&&d.S){if(MODES[d.S.mode])Object.assign(S,d.S);G=d.G||null;if(G&&!G.used)G.used=[0,0]}
- show(G&&d.shown==='clock'?'clock':kept&&['setup','custom'].includes(d.shown)?d.shown:'scores');
+ if(A)hello();
+ show(G&&d.shown==='clock'?'clock':kept&&['setup','custom'].includes(d.shown)?d.shown:'scores');if(!kept&&shown==='clock')ended();
  (function tick(){if(G?.run){advance();draw()}requestAnimationFrame(tick)})()}
 const hot=window.claude?.hot;hot?.snapshot?.(pack);
 hot?.ready?hot.ready(start):start(hot?.data);

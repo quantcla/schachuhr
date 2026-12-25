@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // Only accounts the owner has marked as members get in. The mark is set by the owner, never from the app.
+    function member() { return request.auth != null && request.auth.token.get('member', false) == true; }
+    function admin()  { return request.auth.token.get('admin', false) == true; }
+    function now()    { return request.resource.data.saved == request.time; }
+    function txt(v)   { return v is string && v.size() > 0 && v.size() <= 14; }
+    function pair(v)  { return v is list && v.size() == 2 && v[0] is number && v[1] is number && v[0] >= 0 && v[1] >= 0; }
+
+    match /players/{id} {
+      allow read: if member();
+      allow create, update: if member() && now()
+        && request.resource.data.keys().hasOnly(['name', 'gone', 'saved'])
+        && txt(request.resource.data.name) && request.resource.data.gone is bool
+        && (resource == null || resource.data.name == request.resource.data.name);
+    }
+    match /games/{id} {
+      allow read: if member();
+      allow create: if member() && now()
+        && request.resource.data.keys().hasOnly(['l', 'r', 'res', 'at', 'used', 'moves', 'base', 'mode', 'end', 'by', 'gone', 'saved'])
+        && request.resource.data.by == request.auth.uid
+        && txt(request.resource.data.l) && txt(request.resource.data.r) && request.resource.data.l != request.resource.data.r
+        && request.resource.data.res in [0, 1, 2]
+        && request.resource.data.at is int && request.resource.data.gone == false
+        && (!('used' in request.resource.data) || pair(request.resource.data.used))
+        && (!('moves' in request.resource.data) || pair(request.resource.data.moves))
+        && (!('base' in request.resource.data) || request.resource.data.base is int)
+        && (!('mode' in request.resource.data) || request.resource.data.mode in ['none', 'inc', 'delay', 'bron', 'glass'])
+        && (!('end' in request.resource.data) || request.resource.data.end in ['time', 'told']);
+      // a counted game never changes; it can only be taken back
+      allow update: if member() && now() && (resource.data.by == request.auth.uid || admin())
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['gone', 'saved'])
+        && request.resource.data.gone == true;
+    }
+  }
+}
