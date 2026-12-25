@@ -42,7 +42,9 @@ service cloud.firestore {
     match /boards/{id} {
       allow read: if member();
       allow create, update: if member() && now()
-        && request.resource.data.keys().hasOnly(['l', 'r', 'by', 'saved'])
+        && request.resource.data.keys().hasOnly(['l', 'r', 'pos', 'w', 'by', 'saved'])
+        && (!('pos' in request.resource.data) || request.resource.data.pos is string && request.resource.data.pos.matches('^[.PNBRQKpnbrqk]{64}$'))
+        && (!('w' in request.resource.data) || request.resource.data.w in [0, 1])
         && request.resource.data.by == request.auth.uid
         && five(request.resource.data.l) && five(request.resource.data.r)
         && exists(/databases/$(db)/documents/games/$(id));
